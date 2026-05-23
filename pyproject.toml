@@ -1,0 +1,55 @@
+[project]
+name = "payment-collection-agent"
+version = "0.1.0"
+description = "Payment collection AI agent with FastAPI, Gradio, Agno, Gemini/OpenAI model switching, and Docker support."
+requires-python = ">=3.11"
+dependencies = [
+    "agno>=1.7.0",
+    "fastapi>=0.115.0",
+    "google-genai>=1.0.0",
+    "gradio>=5.0.0",
+    "httpx>=0.27.0",
+    "openai>=1.0.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "python-dotenv>=1.0.1",
+    "tenacity>=8.5.0",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "respx>=0.21.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["agent", "main"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["AGENTS*", "tests*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+strict = true
